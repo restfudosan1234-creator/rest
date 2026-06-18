@@ -1,0 +1,30 @@
+{
+  "qr_test_001": {
+    "destinationUrl": "https://lin.ee/testabcdef",
+    "scans": 1,
+    "createdAt": "2026-06-18T14:43:21.186Z",
+    "lastScannedAt": "2026-06-18T14:43:21.196Z",
+    "logs": [
+      {
+        "readAt": "2026-06-18T14:43:21.196Z",
+        "device": "other",
+        "ua": "TestScan/1.0 (テスト読み取り)",
+        "isTest": true
+      }
+    ]
+  },
+  "qr1781790931831": {
+    "destinationUrl": "https://lin.ee/testabcdef",
+    "scans": 1,
+    "createdAt": "2026-06-18T14:43:33.610Z",
+    "lastScannedAt": "2026-06-18T14:43:46.923Z",
+    "logs": [
+      {
+        "readAt": "2026-06-18T14:43:46.923Z",
+        "device": "other",
+        "ua": "TestScan/1.0 (テスト読み取り)",
+        "isTest": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  /* ── ベース色 ── */
+  --navy:       #0f172a;   /* 見出し・強調 */
+  --navy-mid:   #1e293b;
+  --navy-light: #334155;
+  --accent:     #1d4ed8;   /* 主要ボタン・リンク */
+
+  /* ── 状態色（全画面で統一） ── */
+  --good:       #15803d;   /* 正常・改善成功 */
+  --good-bg:    #f0fdf4;
+  --good-border:#bbf7d0;
+  --warn:       #b45309;   /* 注意・確認が必要 */
+  --warn-bg:    #fffbeb;
+  --warn-border:#fde68a;
+  --danger:     #dc2626;   /* 緊急・悪い・要改善 */
+  --danger-bg:  #fef2f2;
+  --danger-border:#fecaca;
+  --info:       #1d4ed8;   /* 分析中・通常操作 */
+  --info-bg:    #eff6ff;
+  --info-border:#bfdbfe;
+
+  /* ── テキスト色（薄すぎ禁止） ── */
+  --text:       #111827;   /* 本文・見出し */
+  --text-sub:   #374151;   /* 補足文（以前のtext-mutedより濃く） */
+  --text-muted: #4b5563;   /* 最低限の薄さ */
+
+  /* ── 背景・カード ── */
+  --border:     #d1d5db;
+  --border-light: #e5e7eb;
+  --bg:         #f9fafb;
+  --card:       #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { width: 100%; min-height: 100vh; }
