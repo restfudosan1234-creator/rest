@@ -506,6 +506,116 @@
     margin-top: 8px;
   }
 
+  /* Konkatsu badge */
+  .konkatsu-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--brown);
+    color: var(--orange-pale);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    border: 1px solid var(--orange);
+  }
+
+  .konkatsu-box {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    margin-top: 20px;
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--orange);
+  }
+  .konkatsu-box-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .konkatsu-box-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 18px;
+    background: var(--orange);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .konkatsu-box p {
+    font-size: 14px;
+    color: var(--text-sub);
+    line-height: 1.85;
+  }
+  .konkatsu-cta-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 18px 16px;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    background: var(--brown);
+    color: var(--white);
+    margin-top: 18px;
+    transition: opacity 0.2s;
+  }
+  .konkatsu-cta-primary:active { opacity: 0.8; }
+  .konkatsu-cta-sub {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--brown);
+    background: transparent;
+    color: var(--brown);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 10px;
+    transition: background 0.15s;
+  }
+  .konkatsu-cta-sub:active { background: var(--orange-pale); }
+
+  .notice-list {
+    list-style: none;
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: var(--gray-light);
+    border-radius: var(--radius-sm);
+  }
+  .notice-list li {
+    font-size: 12px;
+    color: var(--gray-text);
+    padding: 3px 0;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.7;
+  }
+  .notice-list li::before {
+    content: '※';
+    position: absolute;
+    left: 0;
+    color: var(--gray-text);
+  }
+
   /* Hidden */
   .hidden { display: none !important; }
 </style>
@@ -515,19 +625,37 @@
 <!-- SCREEN: Intro -->
 <div id="screen-intro">
   <div class="header">
-    <div class="header-badge">豊橋・豊川エリア</div>
-    <h1>独身のための<br>家探し診断ツール</h1>
-    <p>今の家賃を払い続けるべき？<br>それとも家を購入して資産にする？</p>
+    <div class="header-badge" id="intro-badge">豊橋・豊川エリア</div>
+    <h1 id="intro-title">独身のための<br>家探し診断ツール</h1>
+    <p id="intro-sub">今の家賃を払い続けるべき？<br>それとも家を購入して資産にする？</p>
     <div class="header-accent"></div>
   </div>
   <div class="container">
-    <div class="intro-card fade-in">
-      <h2>毎月7万円以上の家賃を<br>払っているあなたへ</h2>
-      <p>5つの質問に答えるだけで、あなたの状況に合ったアドバイスをお届けします。所要時間は約1〜2分です。</p>
-      <div class="intro-features">
+    <div class="intro-card fade-in" id="intro-card">
+      <!-- 通常モード -->
+      <div id="intro-normal">
+        <h2>毎月7万円以上の家賃を<br>払っているあなたへ</h2>
+        <p>5つの質問に答えるだけで、あなたの状況に合ったアドバイスをお届けします。所要時間は約30秒です。</p>
+      </div>
+      <!-- 婚活モード -->
+      <div id="intro-konkatsu" class="hidden">
+        <div style="margin-bottom:14px;">
+          <span class="konkatsu-badge">💍 通常15.4万円 → 入会金無料特典</span>
+        </div>
+        <h2 style="font-size:18px;line-height:1.6;margin-bottom:12px;">対象の方には、婚活入会金無料特典をご案内しています</h2>
+        <p style="margin-bottom:12px;">ただし、特典の対象になるかどうかは、現在の状況やご希望内容を確認したうえでご案内しています。</p>
+        <p>まずは30秒診断で、家探しの状況と特典対象の可能性を確認してみましょう。</p>
+        <ul class="notice-list">
+          <li>無理な勧誘はありません。</li>
+          <li>家探し相談だけでも大丈夫です。</li>
+          <li>診断結果はあくまで目安です。正式な対象可否は無料相談時にご案内します。</li>
+        </ul>
+      </div>
+
+      <div class="intro-features" style="margin-top:16px;">
         <div class="intro-feature">
           <div class="icon">📋</div>
-          <span>5問で<br>完了</span>
+          <span id="intro-q-count">5問で<br>完了</span>
         </div>
         <div class="intro-feature">
           <div class="icon">🔒</div>
@@ -538,7 +666,7 @@
           <span>完全<br>無料</span>
         </div>
       </div>
-      <button class="start-btn" onclick="startQuiz()">診断をスタートする →</button>
+      <button class="start-btn" id="intro-start-btn" onclick="startQuiz()">30秒診断をはじめる →</button>
       <a href="https://lin.ee/z65PNSZ" class="skip-cta">
         <span class="skip-cta-dot"></span>
         診断せずに無料相談する
@@ -546,7 +674,7 @@
       <p class="skip-note">診断しなくても相談できます。お気軽にどうぞ。</p>
     </div>
     <div class="footer">
-      <p>※この診断は情報提供を目的としたものです。<br>結果は目安であり、購入や契約を保証するものではありません。</p>
+      <p>※この診断は情報提供を目的としたものです。<br>結果は目安であり、購入や契約・特典を保証するものではありません。</p>
     </div>
   </div>
 </div>
@@ -590,6 +718,18 @@
   </div>
   <div class="container">
     <div class="result-card fade-in" id="result-body"></div>
+    <!-- 婚活モード専用ブロック -->
+    <div id="konkatsu-block" class="konkatsu-box fade-in hidden">
+      <div class="konkatsu-box-title">婚活入会金無料特典について</div>
+      <p>診断結果から、特典対象になる可能性があります。<br>正式な対象可否は、無料相談時に現在の状況やご希望内容を確認したうえでご案内します。</p>
+      <p style="margin-top:10px;">家探しだけでなく、これからの暮らし方も含めて相談できます。<br>無理な勧誘はありませんので、まずはお気軽にご相談ください。</p>
+      <a href="https://lin.ee/z65PNSZ" class="konkatsu-cta-primary">
+        <span>💬</span>無料相談を予約して特典を確認する
+      </a>
+      <a href="https://lin.ee/z65PNSZ" class="konkatsu-cta-sub">
+        <span>💬</span>LINEで質問する
+      </a>
+    </div>
     <div class="cta-section fade-in">
       <div class="cta-label">— まずはお気軽にご相談ください —</div>
       <a href="https://lin.ee/z65PNSZ" class="cta-btn cta-primary" id="cta-line">
@@ -613,7 +753,24 @@
 </div>
 
 <script>
-const questions = [
+// ─── モード検出 ─────────────────────────────────────────────────────────────
+const isKonkatsu = new URLSearchParams(location.search).get('source') === 'konkatsu';
+
+// ─── イントロ画面の切り替え ──────────────────────────────────────────────────
+(function initIntro() {
+  if (isKonkatsu) {
+    document.getElementById('intro-badge').textContent = '婚活入会金無料特典の対象確認';
+    document.getElementById('intro-title').innerHTML = '婚活入会金無料特典の<br>対象確認';
+    document.getElementById('intro-sub').innerHTML = '家探しとこれからの暮らし方を、<br>30秒でかんたん確認';
+    document.getElementById('intro-normal').classList.add('hidden');
+    document.getElementById('intro-konkatsu').classList.remove('hidden');
+    document.getElementById('intro-start-btn').textContent = '特典対象か確認する →';
+    document.getElementById('intro-q-count').innerHTML = '6問で<br>完了';
+  }
+})();
+
+// ─── 質問リスト ─────────────────────────────────────────────────────────────
+const baseQuestions = [
   {
     text: "今の家賃はいくらですか？",
     options: ["7万円未満", "7〜8万円", "8〜10万円", "10万円以上"],
@@ -641,6 +798,15 @@ const questions = [
   }
 ];
 
+const konkatsuQ6 = {
+  text: "婚活入会金無料特典について、どのくらい興味がありますか？",
+  options: ["詳しく知りたい", "対象になるなら使いたい", "まだ迷っている", "家探し相談だけで大丈夫"],
+  key: "konkatsu_interest"
+};
+
+const questions = isKonkatsu ? [...baseQuestions, konkatsuQ6] : baseQuestions;
+const totalQ = questions.length;
+
 let current = 0;
 let answers = {};
 let selectedIndex = -1;
@@ -657,9 +823,9 @@ function renderQuestion() {
   const q = questions[current];
   selectedIndex = -1;
 
-  document.getElementById('header-question-num').textContent = '質問 ' + (current + 1) + ' / 5';
-  document.getElementById('progress-count').textContent = (current + 1) + ' / 5';
-  document.getElementById('progress-fill').style.width = ((current + 1) / 5 * 100) + '%';
+  document.getElementById('header-question-num').textContent = '質問 ' + (current + 1) + ' / ' + totalQ;
+  document.getElementById('progress-count').textContent = (current + 1) + ' / ' + totalQ;
+  document.getElementById('progress-fill').style.width = ((current + 1) / totalQ * 100) + '%';
   document.getElementById('question-num').textContent = 'Q' + (current + 1);
   document.getElementById('question-text').textContent = q.text;
 
@@ -675,7 +841,7 @@ function renderQuestion() {
 
   const nextBtn = document.getElementById('next-btn');
   nextBtn.classList.remove('active');
-  nextBtn.textContent = current < 4 ? '次の質問へ →' : '診断結果を見る →';
+  nextBtn.textContent = current < totalQ - 1 ? '次の質問へ →' : '診断結果を見る →';
 
   const card = document.getElementById('question-card');
   card.classList.remove('fade-in');
@@ -714,23 +880,28 @@ function getResultType() {
 }
 
 const Q_LABELS = {
-  rent:    ["7万円未満","7〜8万円","8〜10万円","10万円以上"],
-  income:  ["300万円未満","300〜400万円","400〜600万円","600万円以上"],
-  loan:    ["なし","車のローンあり","カードローンあり","リボ払い・複数借入あり"],
-  timing:  ["すぐにでも","半年以内","1年以内","まだ未定"],
-  concern: ["家賃がもったいない","住宅ローンが通るか不安","中古＋リノベが気になる","結婚のきっかけもほしい","まず何から始めるかわからない"]
+  rent:              ["7万円未満","7〜8万円","8〜10万円","10万円以上"],
+  income:            ["300万円未満","300〜400万円","400〜600万円","600万円以上"],
+  loan:              ["なし","車のローンあり","カードローンあり","リボ払い・複数借入あり"],
+  timing:            ["すぐにでも","半年以内","1年以内","まだ未定"],
+  concern:           ["家賃がもったいない","住宅ローンが通るか不安","中古＋リノベが気になる","結婚のきっかけもほしい","まず何から始めるかわからない"],
+  konkatsu_interest: ["詳しく知りたい","対象になるなら使いたい","まだ迷っている","家探し相談だけで大丈夫"]
 };
 
 function submitResult(type) {
   try {
     const payload = {
       resultType: type,
+      source: isKonkatsu ? 'konkatsu' : 'normal',
       answers: {
-        rent:    Q_LABELS.rent[answers.rent]    || '-',
-        income:  Q_LABELS.income[answers.income]  || '-',
-        loan:    Q_LABELS.loan[answers.loan]    || '-',
-        timing:  Q_LABELS.timing[answers.timing]  || '-',
-        concern: Q_LABELS.concern[answers.concern] || '-'
+        rent:              Q_LABELS.rent[answers.rent]                        || '-',
+        income:            Q_LABELS.income[answers.income]                    || '-',
+        loan:              Q_LABELS.loan[answers.loan]                        || '-',
+        timing:            Q_LABELS.timing[answers.timing]                    || '-',
+        concern:           Q_LABELS.concern[answers.concern]                  || '-',
+        konkatsu_interest: answers.konkatsu_interest !== undefined
+                             ? Q_LABELS.konkatsu_interest[answers.konkatsu_interest]
+                             : null
       },
       answeredAt: new Date().toISOString(),
       ua: navigator.userAgent.slice(0, 120)
@@ -821,6 +992,11 @@ function showResult() {
   document.getElementById('result-title').textContent = r.title.replace(/\n/g, '\n');
   document.getElementById('result-title').style.whiteSpace = 'pre-line';
   document.getElementById('result-body').innerHTML = r.bodyHtml;
+
+  // 婚活モードの場合、特典ブロックを表示
+  if (isKonkatsu) {
+    document.getElementById('konkatsu-block').classList.remove('hidden');
+  }
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
