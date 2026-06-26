@@ -4,7 +4,7 @@ import {
   Building2, Star, BarChart3, ClipboardList, RefreshCw,
   Users, ChevronLeft, ChevronRight, Menu, Camera, Video,
   Wifi, Target, Map, LogOut, FileSearch, QrCode, DollarSign,
-  Layers, X, Share2, Trash2, Play
+  Layers, X, Share2, Trash2, Play, ClipboardCheck
 } from 'lucide-react';
 
 type Page =
@@ -12,7 +12,7 @@ type Page =
   | 'snsmanager' | 'linemanager' | 'instagram' | 'youtube' | 'line' | 'portal'
   | 'googlebiz' | 'competitor' | 'competitorflyer' | 'report'
   | 'tasks' | 'pdca' | 'channels' | 'challenge' | 'prioritymap' | 'adbudget'
-  | 'analysis';
+  | 'analysis' | 'shindan';
 
 interface LayoutProps {
   currentPage: Page;
@@ -57,6 +57,12 @@ const navGroups: NavGroup[] = [
       { id: 'flyerregistry', label: 'チラシ登録', icon: <FileText size={16} /> },
       { id: 'competitor', label: '競合比較', icon: <Users size={16} /> },
       { id: 'competitorflyer', label: '競合チラシ', icon: <FileSearch size={16} /> },
+    ],
+  },
+  {
+    label: 'LINE診断',
+    items: [
+      { id: 'shindan', label: '診断結果一覧', icon: <ClipboardCheck size={16} /> },
     ],
   },
   {

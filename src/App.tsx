@@ -27,13 +27,14 @@ import ChannelStatus from './pages/ChannelStatus';
 import ChallengeScore from './pages/ChallengeScore';
 import PriorityMap from './pages/PriorityMap';
 import AnalysisDashboard from './pages/AnalysisDashboard';
+import ShindanResults from './pages/ShindanResults';
 import './index.css';
 
 type Page =
   | 'dashboard' | 'diagnosis' | 'qrmanager' | 'flyerregistry' | 'adbudget'
   | 'snsmanager' | 'linemanager' | 'homepage' | 'instagram' | 'youtube' | 'line' | 'portal'
   | 'googlebiz' | 'competitor' | 'competitorflyer' | 'report'
-  | 'tasks' | 'pdca' | 'channels' | 'challenge' | 'prioritymap' | 'analysis';
+  | 'tasks' | 'pdca' | 'channels' | 'challenge' | 'prioritymap' | 'analysis' | 'shindan';
 
 function loadStateForCompany(companyId: string): AppState {
   try {
@@ -141,6 +142,7 @@ export default function App() {
       case 'challenge':     return <ChallengeScore state={state} onNavigate={nav} />;
       case 'prioritymap':   return <PriorityMap state={state} onNavigate={nav} />;
       case 'analysis':      return <AnalysisDashboard state={state} onUpdate={updateState} onNavigate={nav} />;
+      case 'shindan':       return <ShindanResults />;
       default:              return <Dashboard state={state} onNavigate={nav} />;
     }
   };

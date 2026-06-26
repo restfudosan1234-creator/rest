@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>独身のための家探し診断 | 豊橋・豊川エリア</title>
+<meta name="description" content="毎月7万円以上の家賃を払っている方へ。今の家賃を払い続けるべきか、家を購入して資産にするべきかを5問で簡単診断。">
+<style>
+  :root {
+    --brown: #5C3D2E;
+    --brown-light: #7A5241;
+    --brown-dark: #3E2820;
+    --orange: #C4713A;
+    --orange-light: #D4894E;
+    --orange-pale: #F5EDE5;
+    --orange-muted: #F0DDD0;
+    --white: #FFFFFF;
+    --off-white: #FAF7F4;
+    --gray-light: #EDE8E3;
+    --gray-mid: #C8BEB6;
+    --gray-text: #8A7D75;
+    --text-main: #2E1E16;
+    --text-sub: #6B5A52;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 2px 16px rgba(92,61,46,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+    background: var(--off-white);
+    color: var(--text-main);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .header {
+    background: var(--brown);
+    padding: 20px 20px 24px;
+    text-align: center;
+    position: relative;
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    color: var(--white);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .header p {
+    color: rgba(255,255,255,0.75);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .header-accent {
+    width: 40px;
+    height: 2px;
+    background: var(--orange);
+    margin: 14px auto 0;
+    border-radius: 2px;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px 40px;
+  }
+
+  /* Intro Card */
+  .intro-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    margin-top: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--gray-light);
+  }
+  .intro-card h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+  .intro-card p {
+    font-size: 14px;
+    color: var(--text-sub);
+    line-height: 1.8;
+  }
+  .intro-features {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .intro-feature {
+    flex: 1;
+    background: var(--orange-pale);
+    border-radius: var(--radius-sm);
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .intro-feature .icon {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+  .intro-feature span {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--brown);
+    line-height: 1.4;
+  }
+  .start-btn {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 16px;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: background 0.2s;
+  }
+  .start-btn:active { background: var(--orange-light); }
+
+  /* Progress */
+  .progress-wrap {
+    margin: 20px 0 0;
+  }
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .progress-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brown);
+    letter-spacing: 0.05em;
+  }
+  .progress-count {
+    font-size: 12px;
+    color: var(--gray-text);
+  }
+  .progress-bar-bg {
+    height: 4px;
+    background: var(--gray-light);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--orange);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  /* Question Card */
+  .question-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    margin-top: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--gray-light);
+  }
+  .question-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--orange);
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+  .question-text {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--off-white);
+    border: 1.5px solid var(--gray-light);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+    font-family: inherit;
+  }
+  .option-btn:active,
+  .option-btn.selected {
+    background: var(--orange-pale);
+    border-color: var(--orange);
+  }
+  .option-circle {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--gray-mid);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+  .option-btn.selected .option-circle {
+    border-color: var(--orange);
+    background: var(--orange);
+  }
+  .option-btn.selected .option-circle::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--white);
+  }
+  .option-text {
+    font-size: 15px;
+    color: var(--text-main);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .option-btn.selected .option-text {
+    color: var(--brown);
+    font-weight: 600;
+  }
+
+  .next-btn {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 16px;
+    background: var(--brown);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: opacity 0.2s;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .next-btn.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .next-btn.active:active { opacity: 0.8; }
+
+  /* Result */
+  .result-header {
+    background: var(--brown);
+    padding: 32px 20px 28px;
+    text-align: center;
+  }
+  .result-badge {
+    display: inline-block;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 18px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    letter-spacing: 0.06em;
+  }
+  .result-title {
+    color: var(--white);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  .result-accent {
+    width: 40px;
+    height: 2px;
+    background: var(--orange);
+    margin: 16px auto 0;
+    border-radius: 2px;
+  }
+
+  .result-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    margin-top: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--gray-light);
+  }
+  .result-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 10px;
+  }
+  .result-card p {
+    font-size: 14px;
+    color: var(--text-sub);
+    line-height: 1.85;
+  }
+
+  .highlight-box {
+    background: var(--orange-pale);
+    border-left: 3px solid var(--orange);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 14px 16px;
+    margin: 16px 0;
+  }
+  .highlight-box p {
+    font-size: 14px;
+    color: var(--brown);
+    font-weight: 600;
+    line-height: 1.7;
+  }
+
+  .checklist {
+    list-style: none;
+    margin-top: 12px;
+  }
+  .checklist li {
+    font-size: 14px;
+    color: var(--text-sub);
+    padding: 6px 0;
+    padding-left: 22px;
+    position: relative;
+    line-height: 1.6;
+  }
+  .checklist li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 10px;
+    height: 6px;
+    border-left: 2px solid var(--orange);
+    border-bottom: 2px solid var(--orange);
+    transform: rotate(-45deg);
+  }
+
+  .disclaimer {
+    background: var(--gray-light);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-top: 16px;
+  }
+  .disclaimer p {
+    font-size: 12px;
+    color: var(--gray-text);
+    line-height: 1.8;
+  }
+
+  /* CTA Section */
+  .cta-section {
+    margin-top: 20px;
+  }
+  .cta-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gray-text);
+    letter-spacing: 0.08em;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 17px 16px;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    transition: opacity 0.2s;
+    margin-bottom: 10px;
+  }
+  .cta-btn:active { opacity: 0.8; }
+  .cta-primary {
+    background: #06C755;
+    color: var(--white);
+  }
+  .cta-secondary {
+    background: var(--orange);
+    color: var(--white);
+  }
+  .cta-tertiary {
+    background: var(--white);
+    color: var(--brown);
+    border: 1.5px solid var(--brown);
+  }
+  .cta-icon {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .retry-btn {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    background: transparent;
+    color: var(--gray-text);
+    font-size: 14px;
+    font-family: inherit;
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius);
+    cursor: pointer;
+    text-align: center;
+    margin-top: 6px;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 24px 16px;
+    margin-top: 10px;
+  }
+  .footer p {
+    font-size: 11px;
+    color: var(--gray-text);
+    line-height: 1.8;
+  }
+
+  /* Animations */
+  .fade-in {
+    animation: fadeIn 0.35s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Skip CTA */
+  .skip-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px 16px;
+    margin-top: 10px;
+    background: transparent;
+    border: 1.5px solid var(--orange);
+    border-radius: var(--radius);
+    color: var(--orange);
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: background 0.15s;
+  }
+  .skip-cta:active { background: var(--orange-pale); }
+  .skip-cta-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--orange);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+  .skip-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--gray-text);
+    margin-top: 8px;
+  }
+
+  /* Hidden */
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- SCREEN: Intro -->
+<div id="screen-intro">
+  <div class="header">
+    <div class="header-badge">豊橋・豊川エリア</div>
+    <h1>独身のための<br>家探し診断ツール</h1>
+    <p>今の家賃を払い続けるべき？<br>それとも家を購入して資産にする？</p>
+    <div class="header-accent"></div>
+  </div>
+  <div class="container">
+    <div class="intro-card fade-in">
+      <h2>毎月7万円以上の家賃を<br>払っているあなたへ</h2>
+      <p>5つの質問に答えるだけで、あなたの状況に合ったアドバイスをお届けします。所要時間は約1〜2分です。</p>
+      <div class="intro-features">
+        <div class="intro-feature">
+          <div class="icon">📋</div>
+          <span>5問で<br>完了</span>
+        </div>
+        <div class="intro-feature">
+          <div class="icon">🔒</div>
+          <span>個人情報<br>不要</span>
+        </div>
+        <div class="intro-feature">
+          <div class="icon">🆓</div>
+          <span>完全<br>無料</span>
+        </div>
+      </div>
+      <button class="start-btn" onclick="startQuiz()">診断をスタートする →</button>
+      <a href="https://lin.ee/z65PNSZ" class="skip-cta">
+        <span class="skip-cta-dot"></span>
+        診断せずに無料相談する
+      </a>
+      <p class="skip-note">診断しなくても相談できます。お気軽にどうぞ。</p>
+    </div>
+    <div class="footer">
+      <p>※この診断は情報提供を目的としたものです。<br>結果は目安であり、購入や契約を保証するものではありません。</p>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: Quiz -->
+<div id="screen-quiz" class="hidden">
+  <div class="header" id="quiz-header">
+    <div class="header-badge">診断中</div>
+    <h1 id="header-question-num">質問 1 / 5</h1>
+  </div>
+  <div class="container">
+    <div class="progress-wrap">
+      <div class="progress-header">
+        <span class="progress-label">進捗</span>
+        <span class="progress-count" id="progress-count">1 / 5</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill" style="width: 20%"></div>
+      </div>
+    </div>
+    <div class="question-card fade-in" id="question-card">
+      <div class="question-num" id="question-num">Q1</div>
+      <div class="question-text" id="question-text"></div>
+      <div class="options" id="options-list"></div>
+    </div>
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()">次の質問へ →</button>
+    <a href="https://lin.ee/z65PNSZ" class="skip-cta" style="margin-top:12px;">
+      <span class="skip-cta-dot"></span>
+      診断せずに無料相談する
+    </a>
+    <p class="skip-note">途中でも相談できます。お気軽にどうぞ。</p>
+  </div>
+</div>
+
+<!-- SCREEN: Result -->
+<div id="screen-result" class="hidden">
+  <div class="result-header" id="result-header">
+    <div class="result-badge" id="result-badge">診断結果</div>
+    <div class="result-title" id="result-title"></div>
+    <div class="result-accent"></div>
+  </div>
+  <div class="container">
+    <div class="result-card fade-in" id="result-body"></div>
+    <div class="cta-section fade-in">
+      <div class="cta-label">— まずはお気軽にご相談ください —</div>
+      <a href="https://lin.ee/z65PNSZ" class="cta-btn cta-primary" id="cta-line">
+        <span class="cta-icon">💬</span>
+        <span>LINEで無料相談する</span>
+      </a>
+      <a href="tel:0532551555" class="cta-btn cta-secondary" id="cta-tel">
+        <span class="cta-icon">📞</span>
+        <span>電話で相談する｜0532-55-1555</span>
+      </a>
+      <a href="https://www.instagram.com/rest_toyohashi?igsh=MWM4dmp4djJpbWQ2cw%3D%3D&utm_source=qr" class="cta-btn cta-tertiary" id="cta-instagram">
+        <span class="cta-icon">📷</span>
+        <span>Instagramを見る</span>
+      </a>
+      <button class="retry-btn" onclick="retryQuiz()">もう一度診断する</button>
+    </div>
+    <div class="footer">
+      <p>※診断結果はあくまでも目安です。<br>住宅ローンの審査結果や購入可否を保証するものではありません。<br>詳しくはお気軽にご相談ください。</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    text: "今の家賃はいくらですか？",
+    options: ["7万円未満", "7〜8万円", "8〜10万円", "10万円以上"],
+    key: "rent"
+  },
+  {
+    text: "年収はどれくらいですか？",
+    options: ["300万円未満", "300〜400万円", "400〜600万円", "600万円以上"],
+    key: "income"
+  },
+  {
+    text: "現在ローンはありますか？",
+    options: ["なし", "車のローンあり", "カードローンあり", "リボ払い・複数借入あり"],
+    key: "loan"
+  },
+  {
+    text: "家を買うならいつ頃が理想ですか？",
+    options: ["すぐにでも", "半年以内", "1年以内", "まだ未定"],
+    key: "timing"
+  },
+  {
+    text: "一番気になることは？",
+    options: ["家賃がもったいない", "住宅ローンが通るか不安", "中古＋リノベが気になる", "結婚のきっかけもほしい", "まず何から始めるかわからない"],
+    key: "concern"
+  }
+];
+
+let current = 0;
+let answers = {};
+let selectedIndex = -1;
+
+function startQuiz() {
+  document.getElementById('screen-intro').classList.add('hidden');
+  document.getElementById('screen-quiz').classList.remove('hidden');
+  current = 0;
+  answers = {};
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  selectedIndex = -1;
+
+  document.getElementById('header-question-num').textContent = '質問 ' + (current + 1) + ' / 5';
+  document.getElementById('progress-count').textContent = (current + 1) + ' / 5';
+  document.getElementById('progress-fill').style.width = ((current + 1) / 5 * 100) + '%';
+  document.getElementById('question-num').textContent = 'Q' + (current + 1);
+  document.getElementById('question-text').textContent = q.text;
+
+  const list = document.getElementById('options-list');
+  list.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = '<div class="option-circle"></div><span class="option-text">' + opt + '</span>';
+    btn.onclick = () => selectOption(i, btn);
+    list.appendChild(btn);
+  });
+
+  const nextBtn = document.getElementById('next-btn');
+  nextBtn.classList.remove('active');
+  nextBtn.textContent = current < 4 ? '次の質問へ →' : '診断結果を見る →';
+
+  const card = document.getElementById('question-card');
+  card.classList.remove('fade-in');
+  void card.offsetWidth;
+  card.classList.add('fade-in');
+}
+
+function selectOption(index, btn) {
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedIndex = index;
+  document.getElementById('next-btn').classList.add('active');
+}
+
+function nextQuestion() {
+  if (selectedIndex < 0) return;
+  answers[questions[current].key] = selectedIndex;
+  current++;
+  if (current < questions.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function getResultType() {
+  const loan = answers.loan;
+  const timing = answers.timing;
+  const rent = answers.rent;
+
+  if (loan >= 2) return 'B';
+  if (timing === 3) return 'C';
+  if (rent === 0) return 'C';
+  if (loan === 1 && timing === 3) return 'C';
+  return 'A';
+}
+
+const Q_LABELS = {
+  rent:    ["7万円未満","7〜8万円","8〜10万円","10万円以上"],
+  income:  ["300万円未満","300〜400万円","400〜600万円","600万円以上"],
+  loan:    ["なし","車のローンあり","カードローンあり","リボ払い・複数借入あり"],
+  timing:  ["すぐにでも","半年以内","1年以内","まだ未定"],
+  concern: ["家賃がもったいない","住宅ローンが通るか不安","中古＋リノベが気になる","結婚のきっかけもほしい","まず何から始めるかわからない"]
+};
+
+function submitResult(type) {
+  try {
+    const payload = {
+      resultType: type,
+      answers: {
+        rent:    Q_LABELS.rent[answers.rent]    || '-',
+        income:  Q_LABELS.income[answers.income]  || '-',
+        loan:    Q_LABELS.loan[answers.loan]    || '-',
+        timing:  Q_LABELS.timing[answers.timing]  || '-',
+        concern: Q_LABELS.concern[answers.concern] || '-'
+      },
+      answeredAt: new Date().toISOString(),
+      ua: navigator.userAgent.slice(0, 120)
+    };
+    fetch('/api/shindan/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  } catch(e) {}
+}
+
+function showResult() {
+  document.getElementById('screen-quiz').classList.add('hidden');
+  document.getElementById('screen-result').classList.remove('hidden');
+
+  const type = getResultType();
+  submitResult(type);
+
+  const results = {
+    A: {
+      badge: '結果 A',
+      title: '今の家賃を\n資産に変えられる\n可能性があります',
+      bodyHtml: `
+        <h3>あなたへのメッセージ</h3>
+        <p>毎月の家賃を支払い続けることと、住宅ローンで自分の家を持つことを比較すると、条件次第では購入の方が長期的にメリットになる可能性があります。</p>
+        <div class="highlight-box">
+          <p>ローン状況に大きな問題がなければ、今の家賃と同程度の返済額で住宅を取得できるケースも少なくありません。</p>
+        </div>
+        <h3 style="margin-top:16px;">まずは確認してみましょう</h3>
+        <ul class="checklist">
+          <li>現在の家賃と同じ支払いで購入できる物件があるか</li>
+          <li>豊橋・豊川エリアの相場感と選択肢</li>
+          <li>住宅ローンの大まかな借入可能額の目安</li>
+          <li>中古＋リノベという選択肢も含めた検討</li>
+        </ul>
+        <div class="disclaimer">
+          <p>※住宅ローンの審査通過や購入を保証するものではありません。詳細は個別にご相談ください。</p>
+        </div>
+      `
+    },
+    B: {
+      badge: '結果 B',
+      title: 'まずは住宅ローンの\n整理からが\nおすすめです',
+      bodyHtml: `
+        <h3>あなたへのメッセージ</h3>
+        <p>現在のローン状況によっては、住宅ローンの審査に影響する可能性があります。焦らず、まず現状を整理することが大切です。</p>
+        <div class="highlight-box">
+          <p>既存のローンがあっても、状況によっては住宅購入を進められるケースがあります。まずは一緒に確認しましょう。</p>
+        </div>
+        <h3 style="margin-top:16px;">相談でわかること</h3>
+        <ul class="checklist">
+          <li>現在のローン状況が住宅購入に与える影響</li>
+          <li>どのような順序で整理するとよいか</li>
+          <li>無理のない返済計画の立て方</li>
+          <li>購入までのロードマップづくり</li>
+        </ul>
+        <div class="disclaimer">
+          <p>※ローンの返済完了後でないと購入できないわけではありません。まずはご相談ください。</p>
+        </div>
+      `
+    },
+    C: {
+      badge: '結果 C',
+      title: 'まずは情報収集\nからでOKです',
+      bodyHtml: `
+        <h3>あなたへのメッセージ</h3>
+        <p>「まだ時期ではないかも」「不安が多い」という段階でも大丈夫です。正しい情報を持つことが、将来の後悔しない選択につながります。</p>
+        <div class="highlight-box">
+          <p>豊橋・豊川エリアの相場感や、購入の流れを知るだけでも、判断がぐっと楽になります。</p>
+        </div>
+        <h3 style="margin-top:16px;">情報収集から始めましょう</h3>
+        <ul class="checklist">
+          <li>豊橋・豊川エリアの物件相場を知る</li>
+          <li>購入までの流れをざっくり把握する</li>
+          <li>自分のペースで進める方法を知る</li>
+          <li>中古＋リノベという選択肢も知っておく</li>
+        </ul>
+        <div class="disclaimer">
+          <p>※相談は無料・予約なしでもOKです。「まだ決めていない」段階でも歓迎しています。</p>
+        </div>
+      `
+    }
+  };
+
+  const r = results[type];
+  document.getElementById('result-badge').textContent = r.badge;
+  document.getElementById('result-title').textContent = r.title.replace(/\n/g, '\n');
+  document.getElementById('result-title').style.whiteSpace = 'pre-line';
+  document.getElementById('result-body').innerHTML = r.bodyHtml;
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function retryQuiz() {
+  document.getElementById('screen-result').classList.add('hidden');
+  document.getElementById('screen-intro').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

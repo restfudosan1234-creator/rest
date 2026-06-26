@@ -5,6 +5,8 @@ import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const QR_DATA_FILE = join(__dirname, 'qr-data.json');
+const SHINDAN_FILE = join(__dirname, '../shindan.html');
+const SHINDAN_RESULTS_FILE = join(__dirname, 'shindan-results.json');
 
 import { networkInterfaces } from 'os';
 
@@ -34,6 +36,18 @@ function getLocalIp() {
   }
   return 'localhost';
 }
+
+// ─── 診断結果データ（ファイル永続化）──────────────────────────────────────
+function loadShindanResults() {
+  try {
+    if (existsSync(SHINDAN_RESULTS_FILE)) return JSON.parse(readFileSync(SHINDAN_RESULTS_FILE, 'utf8'));
+  } catch {}
+  return [];
+}
+function saveShindanResults(data) {
+  try { writeFileSync(SHINDAN_RESULTS_FILE, JSON.stringify(data, null, 2)); } catch {}
+}
+let shindanResults = loadShindanResults();
 
 // ─── QRトラッキングデータ（ファイル永続化）───────────────────────────────
 function loadQrData() {
@@ -449,6 +463,23 @@ const server = createServer(async (req, res) => {
 
   if (req.method === 'OPTIONS') { res.writeHead(204); res.end(); return; }
 
+  // ─── 診断ツール配信 ────────────────────────────────────────────────────────
+  if (req.method === 'GET' && req.url === '/shindan') {
+    try {
+      const html = readFileSync(SHINDAN_FILE, 'utf8');
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(html);
+    } catch {
+      res.writeHead(404); res.end('診断ページが見つかりません');
+    }
+    return;
+  }
+
+  // ─── 診断結果API ────────────────────────────────────────────────────────
+  if (req.method === 'GET' && req.url === '/api/shindan/results') {
+    return json(res, { results: shindanResults });
+  }
+
   if (req.method === 'GET' && (req.url === '/health' || req.url === '/api/health')) {
     return json(res, { status: 'ok', server: 'online', message: 'URL分析サーバー稼働中', time: new Date().toISOString(), version: '1.2.0', localIp: getLocalIp() });
   }
@@ -509,6 +540,23 @@ const server = createServer(async (req, res) => {
   await new Promise(r => req.on('end', r));
   let data = {};
   try { data = JSON.parse(body); } catch { return json(res, { status: 'error', reason: '無効なリクエストです' }, 400); }
+
+  if (req.url === '/api/shindan/submit') {
+    const { resultType, answers, answeredAt, ua } = data;
+    if (!resultType || !answers) return json(res, { ok: false }, 400);
+    const entry = {
+      id: `s_${Date.now()}_${Math.random().toString(36).slice(2,7)}`,
+      resultType,
+      answers,
+      answeredAt: answeredAt || new Date().toISOString(),
+      ua: (ua || '').slice(0, 120),
+    };
+    shindanResults.unshift(entry);
+    if (shindanResults.length > 1000) shindanResults = shindanResults.slice(0, 1000);
+    saveShindanResults(shindanResults);
+    console.log(`📋 診断結果保存: 結果${resultType} (合計${shindanResults.length}件)`);
+    return json(res, { ok: true, id: entry.id });
+  }
 
   if (req.url === '/api/check-url') {
     const { url } = data;
